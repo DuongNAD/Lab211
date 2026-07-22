@@ -38,6 +38,8 @@ public class Message {
     public static final String ERR_LOGIN_EMPTY = "Username and Password cannot be empty.";
     public static final String ERR_LOGIN_FAILED = "Invalid username or password.";
     public static final String ERR_INVALID_CHOICE = "Invalid choice. Please try again.";
+    public static final String ERR_ACCOUNT_LOCKED = "Account is locked due to too many failed attempts. Please try again after ";
+    public static final String MSG_SUGGEST_ACCOUNT = "Here are some available accounts you can use:";
     
     // Success / Info Messages
     public static final String MSG_REGISTER_SUCCESS = "Registration successful!";

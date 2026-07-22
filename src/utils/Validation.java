@@ -6,7 +6,11 @@ package utils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
+import java.util.Random;
+import repository.Repository;
 
 /**
  *
@@ -32,6 +36,18 @@ public class Validation {
         return true;
     }
     
+    public static List<String> suggestAvailableAccounts(String baseAccount, Repository repository, int count){
+        List<String> suggestions = new ArrayList<>();
+        Random random = new Random();
+        while(suggestions.size() < count){
+            String candidate = baseAccount + (random.nextInt(900) + 100);
+            if(!suggestions.contains(candidate) && repository.findUserByUsername(candidate) == null){
+                suggestions.add(candidate);
+            }
+        }
+        return suggestions;
+    }
+
     public static Date parseDate(String dateStr){
         if(dateStr == null || dateStr.trim().isEmpty()){
             return null;
